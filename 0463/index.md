@@ -151,3 +151,11 @@ Here is an example. A supervisor may specify a task to an employee. The employee
 The catch, however, is that these possible branches may involve details that neither the supervisor nor the employee anticipated nor understood. In order to evaluate the branches and choose the best option, JIT learning becomes necessary. Depending on the branches, the employee may make a decision after connecting the details to the original specification from the supervisor. Or, the employee may need to explain the trade-offs of the branches when the specification from the supervisor does not clearly state how the branches should be evaluated.
 
 In short, the expectation from a supervisor is: bother me the least while getting the job done in the best way. The use of AI does not help when an employee cannot evaluate the choices or AI-generated outcomes.
+
+# A custom RAG-based LLM instead of a general chatbot
+
+RAG stands for Retrieval-augmented-generation. It is a technique to process a large body of text so that chunks of the body can be retrieved dynamically based on semantics. This mechanism allows the reference material to easily exceed the context window and still allow an LLM to reason and answer questions.
+
+Many LLMs automatically switch to RAG-based approach, but many continues to freely look up information outside of the provided source.
+
+Specific LLM products, such as Google Notebook (formerly known as NotebookLM), lean heavily on the provided source material. This is particularly helpful for studying purposes. If a Google Notebook has all the reading materials of a course as its source, then it answers questions using only the provided material. This makes the answers much more consistent with the reading materials. 
