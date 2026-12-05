@@ -154,8 +154,8 @@ In short, the expectation from a supervisor is: bother me the least while gettin
 
 # A custom RAG-based LLM instead of a general chatbot
 
-RAG stands for Retrieval-augmented-generation. It is a technique to process a large body of text so that chunks of the body can be retrieved dynamically based on semantics. This mechanism allows the reference material to easily exceed the context window and still allow an LLM to reason and answer questions.
+RAG stands for Retrieval-augmented generation. It is a technique to process a large body of text so that chunks of the body can be retrieved dynamically based on semantics. This mechanism allows the reference material to easily exceed the context window and still allow an LLM to reason and answer questions.
 
-Many LLMs automatically switch to RAG-based approach, but many continues to freely look up information outside of the provided source.
+Many LLMs automatically switch to RAG-based approach when the source material exceeds a threshold, but continue to freely look up information outside of the provided source. These LLMs are more suitable for brainstorming than studying when the reading materials are provided. 
 
-Specific LLM products, such as Google Notebook (formerly known as NotebookLM), lean heavily on the provided source material. This is particularly helpful for studying purposes. If a Google Notebook has all the reading materials of a course as its source, then it answers questions using only the provided material. This makes the answers much more consistent with the reading materials. 
+Specific LLM products, such as Gemini Notebook (formerly known as NotebookLM), lean heavily on the provided source material. This is particularly helpful for studying purposes. If a Gemini Notebook has all the reading materials of a course as its source, then it answers questions using only the provided material. This makes the answers much more consistent with the reading materials. 
