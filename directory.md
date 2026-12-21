@@ -98,3 +98,4 @@
 * [Module 0461: Types and Structures](./0461/index.md)
 * [Module 0462: CS reality in 2026](./0462/index.md)
 * [Module 0463: AI literacy for higher ed students](./0463/index.md)
+* [Module 0464: Transitioning Computer Science to the AI Era](./0464/index.md)
