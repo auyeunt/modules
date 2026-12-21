@@ -48,6 +48,112 @@ AI tools change what employers expect from employees. In a way, employers are ex
 * Performance evaluation and feedback: how well is each task being done? This requires critical thinking. If an AI tool is not producing the correct outcome, the feedback needs to be clear. This requires the ability to differentiate what is needed versus what is delivered, describe the difference accurately and completely, and potentially guide the AI tool to close the gap. This part requires skills in articulation (writing).
 * Training: not in the sense of neural net training, but occasionally demonstrating how a task is done. AI tools can learn and build "skills" by observing how humans perform tasks. This part requires both domain knowledge competency as well as problem-solving skills.
 
+# What coursework builds, regardless of the subject
+
+Not every course teaches subject matter that a career uses directly. A computer science major may never write assembly language at work, a business major may never solve another differential equation, and a nursing student may never write another literary essay. It is fair to ask why such courses are required.
+
+Think of a gym. Nobody lifts a barbell at work. The barbell is only equipment. What the workout builds is strength, and strength is useful almost everywhere. The subject matter of a course is the barbell. The skills built by working through the subject matter are the strength.
+
+The analogy has a second half that matters more. Watching someone else lift builds no strength, and neither does having a machine lift for you. Work produced by someone or something else may earn a grade, but it does not build any of the skills described below.
+
+Each skill is described in three ways: what practicing it looks like in a course, what it looks like at work, and what it looks like when it has not developed. The last one is often visible to a professor, an exam, or an employer even when the submitted work itself is correct.
+
+## Reading and understanding
+
+### Reading for meaning
+
+* In a course: reading a textbook section, a problem statement, a case, or someone else's solution, and being able to say what it *means*, not only what it *says*.
+* At work: specifications, contracts, policies, reports, work left behind by a predecessor, and output from an AI.
+* When it has not developed: the reader can restate each sentence, but cannot say what the whole is about or what follows from it.
+
+### Holding a chain of reasoning
+
+* In a course: multi-step problems, derivations, and arguments in which a later step depends on an earlier one.
+* At work: troubleshooting, where the cause of a problem is often several steps away from where it shows up, and planning, where one decision limits the choices after it.
+* When it has not developed: each step is correct by itself, but a fact established in an earlier step is not used when a later step needs it. The work often trails off partway through.
+
+### Learning something unfamiliar from its sources
+
+* In a course: new vocabulary, notation, rules, and systems, learned from the materials provided.
+* At work: every employer has its own systems, terminology, procedures, and documents that nobody outside has seen. There is no tutorial, and often nobody has time to explain. This is the Just-In-Time learning described later in this module.
+* When it has not developed: progress stops until someone supplies the answer.
+
+## Reasoning about correctness
+
+### Precision
+
+* In a course: details in which one small slip changes the outcome, such as a unit, a sign, a word in a definition, or a count that is off by one.
+* At work: a dosage, a budget figure, a clause in a contract, a setting in a system. Small errors can be expensive, and they rarely announce themselves.
+* When it has not developed: "close enough" answers, and surprise when close enough turns out not to be enough.
+
+### Making distinctions
+
+* In a course: telling apart things that look alike, such as correlation and causation, a symptom and its cause, a thing and a reference to that thing, or a claim and the evidence for it.
+* At work: many costly mistakes come from treating two similar things as the same thing.
+* When it has not developed: a learner names a distinction correctly, and a moment later acts as if the distinction did not exist.
+
+### Working within an agreement
+
+* In a course: following a specification, a required format, the conventions of the discipline, or the assumptions stated in a problem.
+* At work: contracts, standards, interfaces between teams, and handoffs where one person's output is another person's input. Many problems at work happen at these boundaries.
+* When it has not developed: work that is right by itself but does not fit what the other side expects.
+
+### Spotting errors
+
+* In a course: checking one's own work, peer review, finding the mistake in a worked example, and questions that ask what is wrong rather than what is right.
+* At work: reviewing a colleague's work, quality assurance, and, increasingly, checking what an AI produced. This is the "performance evaluation" responsibility described in the employer expectations above.
+* When it has not developed: work is accepted because it looks right.
+
+### Solving problems
+
+* In a course: breaking a problem into parts, trying an approach, recognizing a dead end, and trying another approach.
+* At work: nearly every task that is worth paying someone to do.
+* When it has not developed: no progress without a template or a worked example of the same kind.
+
+## Communicating
+
+### Explaining why
+
+* In a course: showing work, justifying a claim, and answering "why" and not only "what".
+* At work: recommendations, records of decisions, incident reports, and persuading a supervisor. A correct conclusion without its reasons cannot be checked, cannot be trusted, and cannot be defended when someone questions it.
+* When it has not developed: correct answers that the learner cannot defend.
+
+### Making work readable by others
+
+* In a course: clear names, organized steps, the conventions the course uses, and notes that say what something *means* rather than repeating what it *is*.
+* At work: almost all work is read, checked, or continued by someone else, including one's future self. Work that is correct but cannot be followed is a liability, because nobody can safely rely on it or change it.
+* When it has not developed: the work may be correct, but a reader, even an expert, cannot follow it and therefore cannot confirm that it is correct.
+
+## Managing oneself
+
+### Building on foundations
+
+* In a course: later topics depend on earlier ones, and a gap left early becomes a larger gap later.
+* At work: expertise grows in layers, and responsibility is given in steps as each layer is demonstrated.
+* When it has not developed: a learner who did well early hits a wall later, often without knowing which earlier piece is missing.
+
+### Managing time and effort
+
+* In a course: spreading work over the available time, estimating how long a task takes, and starting early enough to recover from a problem.
+* At work: deadlines, estimates, and commitments to a team.
+* When it has not developed: last-minute work, and tasks that are unfinished when time runs out.
+
+## How these skills connect to using AI
+
+The employer expectations above describe an employee as a supervisor of AI tools. Each responsibility of that supervisor draws on skills from this list:
+
+* Task identification and assignment draws on reading for meaning, precision, and working within an agreement.
+* Performance evaluation and feedback draws on spotting errors, making distinctions, holding a chain of reasoning, and explaining why.
+* Training draws on solving problems and making work readable by others.
+
+An AI can produce work. It cannot give its user these skills. Only doing the work builds them.
+
+## A self-check
+
+Pick any part of something you submitted. Can you explain what it means, why it is there, and how it connects to the rest, to someone who questions it, without help?
+
+If you can, the assignment has built something. If you cannot, the submission may still be correct, but the skills it was meant to build are not there yet. Exams and other assessments often check exactly this.
+
 # How to ask AI for help in education
 
 Consider the following alternatives:
