@@ -1,11 +1,11 @@
 ---
 layout: cisc305
-title: "One document, two formats: HTML and Markdown"
+title: "Module 5: One document, two formats (HTML and Markdown)"
 ---
 
 ## About this module
 
-- Prerequisites: "Your journal and working online" and "How the web works"
+- Prerequisites: Module 1 (Your journal and working online) and Module 2 (How the web works)
 - You should already be able to create and share a Google Doc, and know that a browser asks a server for a page.
 - After this module, you will be able to:
   - explain why a document's structure matters, and show it with heading styles and lists

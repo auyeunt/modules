@@ -1,9 +1,9 @@
 ---
 layout: cisc305
-title: "Activity: One document, two formats"
+title: "Module 5 activity: One document, two formats"
 ---
 
-Draft. Do the [reading](index.md) first. Plan on about 3 hours in total. You can stop after any part and come back.
+Do the [reading](index.md) first. Plan on about 3 hours in total. You can stop after any part and come back.
 
 **You will:** write a short, well-structured document, look at how HTML and Markdown each record that structure, and explain when each one is useful.
 
@@ -11,7 +11,7 @@ Draft. Do the [reading](index.md) first. Plan on about 3 hours in total. You can
 
 ## Write your document (about 60 minutes)
 
-Pick any topic you enjoy. The topic does not affect your score. Do not include anything private, because classmates may see parts of it.
+Pick any topic you enjoy. The idea from your first journal entry may be a good one. The topic does not affect your score. Do not include anything private, because classmates may see parts of it.
 
 In a new Google Doc, include:
 
@@ -68,7 +68,7 @@ Reply to a classmate whose choice differs from yours, and say what you think of 
 
 ## Journal prompt
 
-Both files came from one document. What stayed the same in the two formats, and what did not? Write a few sentences, note the time you spent, and add one question you still have.
+Which format would you choose for something you actually write, and what in your own two files led you to that choice? If you used the sample, use what you saw there.
 
 ## Going deeper (optional, not scored)
 
