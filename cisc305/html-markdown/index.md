@@ -1,8 +1,9 @@
 ---
+layout: cisc305
 title: "One document, two formats: HTML and Markdown"
 ---
 
-# About this module
+## About this module
 
 - Prerequisites: "Your journal and working online" and "How the web works"
 - You should already be able to create and share a Google Doc, and know that a browser asks a server for a page.
@@ -13,7 +14,7 @@ title: "One document, two formats: HTML and Markdown"
   - recognize headings and lists in HTML and in Markdown
   - say when each format is useful
 
-# Structure comes first
+## Structure comes first
 
 Suppose you are explaining to a friend how to grow tomatoes. You could say everything you know in the order it comes to mind. Or you could first decide on the main parts: choosing a spot, planting, watering. Then you decide what belongs under each part.
 
@@ -30,7 +31,7 @@ You do not need a perfect outline before you write. Many people write first and 
 
 > **Check yourself.** Where in this outline would you put "How often to water"? What about "Common pests"?
 
-# Telling software about the structure
+## Telling software about the structure
 
 When you look at a printed page, a bigger, darker line tells you that a new part is starting. Software does not draw that conclusion reliably. If you make a line large and bold, a program knows only that it is large and bold.
 
@@ -46,7 +47,7 @@ Lists work the same way. Use the list button, and software knows that the items 
 
 Now software can use your outline too. Google Docs can show it beside your document, so you can jump to any part. A **screen reader**, which reads the screen aloud for people who cannot see it, can move from heading to heading.
 
-# What it is, not how it looks
+## What it is, not how it looks
 
 When you choose Heading 2, you are saying what the line **is**. You are not saying how it should **look**. Its size, color and font are decided separately.
 
@@ -56,7 +57,7 @@ The same content can also be presented in different ways: large on a phone, in c
 
 > **Check yourself.** A classmate made every section title bold and size 20, but used no heading styles. Name one thing that will be harder for the classmate, and one that will be harder for a reader.
 
-# Markup: writing the structure down
+## Markup: writing the structure down
 
 A plain text file holds only characters. It has no buttons or styles. So how can it record that a line is a heading?
 
@@ -64,7 +65,7 @@ The answer is to add more characters that describe the text. These added marks a
 
 There are many kinds of markup. This module looks at two.
 
-# HTML: the markup of web pages
+## HTML: the markup of web pages
 
 When a browser asks a server for a web page, what comes back is usually text marked up in **HTML**, which stands for HyperText Markup Language.
 
@@ -91,7 +92,7 @@ One element can hold others. In a bulleted list, `ul` is the whole list, and eac
 
 You do not need to memorize these. For now, it is enough to recognize an opening tag, a closing tag and what lies between them.
 
-# Markdown: a lighter markup
+## Markdown: a lighter markup
 
 **Markdown** records the same kind of structure with fewer marks. It was designed so that people could read and type it easily.
 
@@ -106,7 +107,7 @@ You do not need to memorize these. For now, it is enough to recognize an opening
 - A `*` or `-` at the start of a line marks a list item.
 - Two asterisks on each side make text bold: `**important**`.
 
-# Two formats, two jobs
+## Two formats, two jobs
 
 Here is the same heading both ways:
 
@@ -124,7 +125,7 @@ Markdown is also the one you are more likely to meet when you use AI chat tools.
 
 > **Check yourself.** You copy an answer from an AI chat into an email, and it arrives full of `**` marks. What happened?
 
-# Summary
+## Summary
 
 - An outline is the structure of a document. It helps the writer, the reader and software.
 - Structure says what each part is. How it looks is a separate decision.
@@ -134,7 +135,7 @@ Markdown is also the one you are more likely to meet when you use AI chat tools.
 
 Next, do the [activity](activity.md), where you will see your own document in both formats.
 
-# Going deeper: the long block at the top (optional)
+## Going deeper: the long block at the top (optional)
 
 A web page downloaded from Google Docs starts with a long block between `<style>` and `</style>`. It is written in another language, **CSS** (Cascading Style Sheets), which describes appearance: fonts, colors, sizes and spacing.
 

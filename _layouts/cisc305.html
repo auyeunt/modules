@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} | CISC 305</title>
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<div class="container-lg px-3 my-5 markdown-body">
+<main>
+<h1>{{ page.title }}</h1>
+<nav aria-label="On this page">
+{% include toc.html html=content h_min=2 h_max=3 %}
+</nav>
+{{ content }}
+</main>
+<footer>
+<hr>
+<p><a href="https://github.com/auyeunt/modules/blob/main/{{ page.path }}?plain=1">See the Markdown source of this page</a></p>
+</footer>
+</div>
+</body>
+</html>
