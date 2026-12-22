@@ -96,7 +96,7 @@ The instructor is available to discuss accommodation issues. Please visit the in
 
 # Conduct
 
-[Refer to the college's expectations of behavior and conduct](https://arc.losrios.edu/student-resources/office-of-student-conduct/expectations-of-behavior-and-conduct) for more details. Specifically, refer to the [guide](https://arc.losrios.edu/student-standards-of-conduct-guide/student-standards-of-conduct-guide/student-standards-of-conduct-guide).
+[Refer to the college's expectations of behavior and conduct](https://arc.losrios.edu/student-resources/student-advocacy-and-accountability-office/student-standards-of-conduct-guide) for more details. Specifically, refer to the [guide](https://arc.losrios.edu/student-standards-of-conduct-guide/student-standards-of-conduct-guide/student-standards-of-conduct-guide).
 
 The instructor's policy is to be consistent with the expectations from the [Office of Student Conduct](https://arc.losrios.edu/student-resources/office-of-student-conduct). The instructor **will report all cases of violations**. The *minimum* consequence of a violation is a score of zero assigned to the assessment that is in violation (in the case of academic dishonesty). In the case of violations that are not of the nature of academic dishonesty (such as bullying), The instructor can choose to remove the involved people from one or more class meeting(s). The Office of Student Conduct may incur additional consequences.
 
