@@ -81,7 +81,7 @@ An **extension** is a small program that you add to a browser, for example to bl
 - HTTPS protects the connection. It does not vouch for the site.
 - You decide what your browser and its extensions may do.
 
-Next, do the [activity](activity.md).
+Next, do the [activities](activity.md).
 
 ## Going deeper: how a name finds a server (optional)
 

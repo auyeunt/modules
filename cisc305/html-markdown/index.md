@@ -133,7 +133,7 @@ Markdown is also the one you are more likely to meet when you use AI chat tools.
 - HTML uses opening and closing tags, and browsers display it.
 - Markdown uses a few symbols, and is common in AI chats.
 
-Next, do the [activity](activity.md), where you will see your own document in both formats.
+Next, do the [activities](activity.md), where you will see your own document in both formats.
 
 ## Going deeper: the long block at the top (optional)
 

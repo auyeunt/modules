@@ -96,7 +96,7 @@ A message in Canvas works best when it is written like a good email: a clear sub
 - Your journal is a conversation with your instructor, in your own words.
 - A good email says who you are, what happened and what you need.
 
-Next, do the [activity](activity.md).
+Next, do the [activities](activity.md).
 
 ## Going deeper: version history (optional)
 

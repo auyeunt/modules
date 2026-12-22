@@ -1,6 +1,6 @@
 ---
 layout: cisc305
-title: "Module 5 activity: One document, two formats"
+title: "Module 5 overview of activities: One document, two formats"
 ---
 
 Do the [reading](index.md) first. Plan on about 3 hours in total. You can stop after any part and come back.
