@@ -1,0 +1,161 @@
+---
+layout: cisc305
+title: "Module 3: Staying safe and private"
+---
+
+## About this module
+
+- Prerequisites: [Module 1](../working-online/index.md) (email and sharing) and [Module 2](../how-the-web-works/index.md) (web addresses and HTTPS)
+- After this module, you will be able to:
+  - protect an account with a strong password and a second step
+  - choose where to keep your passwords, and how to lock your device
+  - recognize a message that is trying to trick you, and check it safely
+  - lower the chance of harmful software on your device
+  - find out what others can learn about you online, and change some of it
+
+You do not have to be an expert to be much safer. A few habits do most of the work.
+
+## One password for each account
+
+When a site is broken into, the stolen passwords are tried on other sites. If you use the same password everywhere, one careless shop can cost you your email account.
+
+A strong password is:
+
+- **unique**: used for one account only
+- **long**: 16 characters or more
+- **random**: not a name, a date or a famous phrase
+
+Nobody can remember dozens of those. A **password manager** can. It makes up the passwords, stores them and fills them in for you. Your browser or phone probably has one built in. You remember one strong password, or use your screen lock, to open it.
+
+For a password that you must remember, use five or more words that have nothing to do with each other. Do not use a sentence from a song or a book.
+
+> **Check yourself.** Someone has one excellent password, 20 characters long, and uses it on every site. What is the problem?
+
+## An app or a notebook?
+
+Is it risky to keep all your passwords in one app? Somewhat. If someone gets into it, they get everything. A paper notebook has risks too, but different ones:
+
+| What could happen | Password manager | Paper notebook |
+|---|---|---|
+| A stranger online tries to get in | Possible, but hard if you protect it well | Cannot reach it |
+| Someone at home or work goes looking | It is locked | They can read it or take a photo, and you may never know |
+| You lose it | You can usually get your passwords back on another device | They are gone, unless you have a copy |
+| You need a password away from home | It is on your phone | It is at home, or in a bag that could be lost |
+| You land on an imitation site | It usually offers no password. That is your sign to stop. | No warning |
+
+So ask yourself: **am I more worried about a stranger far away, or about someone who can walk into the room?** A notebook can work well if you live with people you trust and mostly sign in at home. For most other people, a password manager is the better choice. Give it a strong password and a second step.
+
+Either one is much safer than using the same password everywhere.
+
+On a shared computer, such as one in a library, do not sign in to your password manager. Look up the password on your phone, type it, and sign out when you finish.
+
+## A second step when you sign in
+
+With **multi-factor authentication** (MFA), a password is not enough to sign in. You also need something else, such as a code or a prompt on your phone. Someone who steals only your password is stopped. Sites may call this "2-step verification" or "two-factor authentication".
+
+Three rules make it work:
+
+- **Start with your email account.** Anyone who can read your email can reset many of your other passwords.
+- **Never give a code to anyone**, even someone who says they are from your bank or your college.
+- **Never approve a prompt that you did not start.** It may mean that someone else has your password. Change it.
+
+A prompt or a code from an app is safer than a code in a text message. A text message is still much better than no second step.
+
+## Lock your phone or tablet
+
+Your phone may open your email, your photos and your passwords. Someone who picks it up unlocked can use all of them. Set the screen to lock by itself after a minute or less.
+
+Then choose how to unlock it:
+
+| Way to unlock | What is good | What to watch for |
+|---|---|---|
+| Pattern | Quick, and easy to remember | The easiest to copy. Someone who sees it once, or records it, can often repeat it. |
+| Number code | Works on every phone, and you can change it | It can also be seen or recorded. Use six digits or more, not a birthday, and cover the screen. |
+| Fingerprint | Quick, and there is nothing to watch | Someone could use your finger while you sleep. Wet or worn fingers may not work. |
+| Face | Quick, and your hands stay free | Some phones can be fooled by a printed photo, or by a close relative. |
+
+Faking a fingerprint takes skill, time and your phone in hand. Fooling a face lock can be much easier on some phones. Copying a pattern or a code takes only a look over your shoulder, or a camera. For most people, a good choice is a **fingerprint, or a face lock that a photo cannot fool, with a strong code behind it**. The phone still accepts the code, so a weak code weakens everything.
+
+To find out about your face lock, read what your phone's settings say, or search for your phone's model and "face unlock photo".
+
+Use a way that works for your eyes and hands. Any lock is much better than none.
+
+> **Check yourself.** You unlock your phone with your fingerprint, and your code is 1234. How safe is your phone?
+
+## Messages that try to trick you
+
+**Phishing** is a message that pretends to come from someone you trust, so that you will give something away: a password, a code, money, or access to your device. It can come by email, text, chat or phone call.
+
+Good spelling proves nothing, because AI can write a perfect message. Ask these questions instead:
+
+1. **What does it want?** Be careful if it asks for a password, a code, money or a download.
+2. **Is it rushing me?** Fear, hurry and prizes are meant to stop you from thinking.
+3. **Where does it lead?** Read the end of the domain name, as you did in Module 2. HTTPS does not make the site honest.
+
+If you are not sure, **go there your own way**. Do not use the link or phone number in the message. Open the app, type the address you know, or call the number on your card. If it seems to be from a friend, ask that friend in some other way, because their account may have been stolen.
+
+This is easier if you already have the real phone numbers and web addresses on paper. [Get ready now](#get-ready-now), later on this page, shows how to make that list. If you have already clicked or answered, go to [When it happens](#when-it-happens).
+
+> **Check yourself.** Your bank texts you about a strange payment and gives a number to call. What is a safe way to find out if it is true?
+
+## Harmful software
+
+**Malware** is software made to do harm. It may steal passwords, spy on you or lock your files. It usually needs help from you to get in: a download, an attachment or an app.
+
+- **Install updates.** They close holes that malware uses. Turn on automatic updates if you can.
+- **Get apps from the official store** or directly from the maker.
+- **Do not open an attachment that you did not expect** until you have checked with the sender.
+- **Leave any page that tells you to paste a command** into your device to "prove you are human". A real check never asks for that.
+
+## What you leave behind
+
+Your **digital footprint** is everything about you that is recorded online. Some of it you leave on purpose, such as posts, photos and reviews. Much of it is recorded as you go: searches, places, purchases and videos watched.
+
+Companies use it to choose ads for you. Employers may look at it. People who write phishing messages use it to sound as if they know you.
+
+You cannot erase all of it, but you can make it smaller:
+
+- Before you post, ask who could see it, and whether you would mind that in five years.
+- Check who can see your profile and your old posts.
+- Look for the settings that turn off or delete saved activity.
+- Close accounts that you no longer use.
+
+Think of other people too. A photo of your friends is part of their footprint.
+
+## If something goes wrong
+
+### Get ready now
+
+When you are in a hurry, it is easy to call a wrong number or open an imitation site. Make a short contact list today, while you are calm:
+
+- **Who:** your bank, each card company, your phone company, and anyone else you would need to reach quickly.
+- **What:** the phone number, web address and email address for each one.
+- **Where to find them:** the back of the card, or a statement that you know is real. Do not copy them from a message or from search results, which can include imitation sites.
+
+Keep the list on paper, because your phone may be the thing that is lost. Do not write passwords, codes or full card numbers on it.
+
+### When it happens
+
+It happens to careful people. Act quickly, and do not be ashamed to ask for help.
+
+1. Change the password of that account, and of any other account that used the same one. If you think your device has malware, use a different device.
+2. If money or a card is involved, call your bank or card company, using the number on your list.
+3. If it involves your college account, or a message that pretends to be from the college, tell the college. Sign in to [Service Central](https://losrios.edu/student-resources/technology-resources/technology-support/service-central) and choose "Report an Issue". You can also report a suspicious message as spam or phishing in your email app.
+4. If someone may use your identity, follow the steps at [IdentityTheft.gov](https://www.identitytheft.gov/), a United States government site.
+
+## Summary
+
+- Use a long, random password for each account.
+- Keep your passwords in a password manager or a safe notebook. Ask who could get to them.
+- Lock your device, with a strong code behind your fingerprint or face.
+- Turn on a second step, starting with your email. Never share a code.
+- When a message wants something, slow down and go there your own way.
+- Install updates, and be choosy about what you download.
+- Know what you leave behind, and make it smaller where you can.
+- Keep a paper list of the real contact details for your bank and other important companies.
+
+Next, do the [activities](activity.md).
+
+## Going deeper: signing in without a password (optional)
+
+Some sites offer a **passkey** in place of a password. Your device keeps a secret key for that one site, and you unlock it with your fingerprint, face or screen lock. There is nothing to type, so there is nothing to give away. A passkey also does not work on an imitation site, because the domain name is different.
