@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Two formats viewer: HTML and Markdown</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1b1b1b; --panel:#f3f4f6; --line:#6b7280; --accent:#0b57a4; --on:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181c; --fg:#ececec; --panel:#22262c; --line:#9aa3af; --accent:#8ec2ff; --on:#10131a; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 80rem; padding: 1rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; } h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+p { max-width: 45rem; }
+label.file { display: block; font-weight: 600; }
+input[type=file], button { font: inherit; min-height: 2.75rem; max-width: 100%; }
+input[type=file] { display: block; margin: .25rem 0 1rem; padding: .4rem 0; width: 100%; }
+button { padding: .5rem 1rem; border: 2px solid var(--accent); border-radius: .4rem; background: var(--accent); color: var(--on); cursor: pointer; }
+.check { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; }
+.check input { width: 1.4rem; height: 1.4rem; flex: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#status { min-height: 1.5rem; font-weight: 600; }
+.panels { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 56rem) { .panels { grid-template-columns: 1fr 1fr; align-items: start; } }
+.panels > section { min-width: 0; }
+pre { margin: 0; padding: .75rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem;
+  font: .95rem/1.55 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+</style>
+</head>
+<body>
+<main>
+<h1>Two formats viewer</h1>
+<p>See the HTML and Markdown versions of one document together. Your files stay on this device. Nothing is uploaded.</p>
+
+<label class="file" for="files">Open your files: the .zip (or .html) and the .md</label>
+<input id="files" type="file" multiple aria-describedby="hint">
+<p id="hint">Choose both at once, or one at a time. No files? Use the sample instead.</p>
+<button type="button" id="sample">Show the sample document</button>
+<p id="status" role="status"></p>
+
+<div class="panels">
+<section aria-labelledby="h-html">
+  <h2 id="h-html">HTML</h2>
+  <label class="check"><input type="checkbox" id="raw"> Show the HTML exactly as downloaded</label>
+  <p id="note">Appearance details are hidden, and line breaks are added. Bold text from Google Docs is stored in those details, so its marks are hidden too.</p>
+  <pre id="html"><code>No HTML file open yet.</code></pre>
+</section>
+<section aria-labelledby="h-md">
+  <h2 id="h-md">Markdown</h2>
+  <pre id="md"><code>No Markdown file open yet.</code></pre>
+</section>
+</div>
+</main>
+<script>
+"use strict";
+const SAMPLE = {"html": "\u003chtml>\u003chead>\u003cmeta content=\"text/html; charset=UTF-8\" http-equiv=\"content-type\">\u003cstyle type=\"text/css\">.lst-kix_mx7m5a6u2a6k-3>li:before{content:\"\\0025cf   \"}.lst-kix_mx7m5a6u2a6k-2>li:before{content:\"\\0025a0   \"}.lst-kix_mx7m5a6u2a6k-4>li:before{content:\"\\0025cb   \"}.lst-kix_mx7m5a6u2a6k-7>li:before{content:\"\\0025cb   \"}.lst-kix_mx7m5a6u2a6k-6>li:before{content:\"\\0025cf   \"}ul.lst-kix_mx7m5a6u2a6k-0{list-style-type:none}.lst-kix_mx7m5a6u2a6k-5>li:before{content:\"\\0025a0   \"}li.li-bullet-0:before{margin-left:-18pt;white-space:nowrap;display:inline-block;min-width:18pt}ul.lst-kix_mx7m5a6u2a6k-4{list-style-type:none}ul.lst-kix_mx7m5a6u2a6k-3{list-style-type:none}ul.lst-kix_mx7m5a6u2a6k-2{list-style-type:none}ul.lst-kix_mx7m5a6u2a6k-1{list-style-type:none}ul.lst-kix_mx7m5a6u2a6k-8{list-style-type:none}ul.lst-kix_mx7m5a6u2a6k-7{list-style-type:none}ul.lst-kix_mx7m5a6u2a6k-6{list-style-type:none}ul.lst-kix_mx7m5a6u2a6k-5{list-style-type:none}.lst-kix_mx7m5a6u2a6k-0>li:before{content:\"\\0025cf   \"}.lst-kix_mx7m5a6u2a6k-8>li:before{content:\"\\0025a0   \"}.lst-kix_mx7m5a6u2a6k-1>li:before{content:\"\\0025cb   \"}ol{margin:0;padding:0}table td,table th{padding:0}.c2{margin-left:36pt;padding-top:0pt;padding-left:0pt;padding-bottom:10pt;line-height:1.15;orphans:2;widows:2;text-align:left}.c11{padding-top:20pt;padding-bottom:6pt;line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}.c7{padding-top:18pt;padding-bottom:6pt;line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}.c1{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:11pt;font-family:\"Arial\";font-style:normal}.c6{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:16pt;font-family:\"Arial\";font-style:normal}.c10{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:20pt;font-family:\"Arial\";font-style:normal}.c5{padding-top:0pt;padding-bottom:10pt;line-height:1.15;orphans:2;widows:2;text-align:left}.c3{text-decoration-skip-ink:none;-webkit-text-decoration-skip:none;color:#1155cc;text-decoration:underline}.c8{background-color:#ffffff;max-width:540pt;padding:36pt 36pt 36pt 36pt}.c9{color:inherit;text-decoration:inherit}.c4{padding:0;margin:0}.c0{font-weight:700}.title{padding-top:0pt;color:#000000;font-size:26pt;padding-bottom:3pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}.subtitle{padding-top:0pt;color:#666666;font-size:15pt;padding-bottom:16pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}li{color:#000000;font-size:11pt;font-family:\"Arial\"}p{margin:0;color:#000000;font-size:11pt;font-family:\"Arial\"}h1{padding-top:20pt;color:#000000;font-size:20pt;padding-bottom:6pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h2{padding-top:18pt;color:#000000;font-size:16pt;padding-bottom:6pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h3{padding-top:16pt;color:#434343;font-size:14pt;padding-bottom:4pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h4{padding-top:14pt;color:#666666;font-size:12pt;padding-bottom:4pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h5{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h6{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:\"Arial\";line-height:1.15;page-break-after:avoid;font-style:italic;orphans:2;widows:2;text-align:left}\u003c/style>\u003c/head>\u003cbody class=\"c8 doc-content\">\u003ch1 class=\"c11\" id=\"h.2wxszjd7prh0\">\u003cspan class=\"c10\">CISC 305\u003c/span>\u003c/h1>\u003ch2 class=\"c7\" id=\"h.g1mo3lawpu1p\">\u003cspan class=\"c6\">Purpose\u003c/span>\u003c/h2>\u003cul class=\"c4 lst-kix_mx7m5a6u2a6k-0 start\">\u003cli class=\"c2 li-bullet-0\">\u003cspan class=\"c1\">Help students understand the Internet as a resource.\u003c/span>\u003c/li>\u003cli class=\"c2 li-bullet-0\">\u003cspan class=\"c1\">Help students understand the most important aspects of privacy and cybersecurity.\u003c/span>\u003c/li>\u003cli class=\"c2 li-bullet-0\">\u003cspan class=\"c1\">Let students explore cloud-based AI technologies.\u003c/span>\u003c/li>\u003cli class=\"c2 li-bullet-0\">\u003cspan class=\"c1\">Let students explore how the Internet can help them achieve their own objectives.\u003c/span>\u003c/li>\u003c/ul>\u003ch2 class=\"c7\" id=\"h.1w72zloppieh\">\u003cspan class=\"c6\">Constraints\u003c/span>\u003c/h2>\u003cp class=\"c5\">\u003cspan>This is a \u003c/span>\u003cspan class=\"c0\">one-unit\u003c/span>\u003cspan>&nbsp;course. As such, the amount of time that a student can allocate is limited. Visit the \u003c/span>\u003cspan class=\"c3\">\u003ca class=\"c9\" href=\"https://www.google.com/url?q=https://arc.losrios.edu/admissions/enrollment-and-eservices/grading-policies-and-academic-regulations&amp;sa=D&amp;source=editors&amp;ust=1797906613799288&amp;usg=AOvVaw0_Xy3s2FtORxvgTKqc3Tub\">ARC Grading Policies and Academic Regulations\u003c/a>\u003c/span>\u003cspan class=\"c1\">, then scroll to the bottom to understand what a unit means. \u003c/span>\u003c/p>\u003c/body>\u003c/html>", "md": "# CISC 305\n\n## Purpose\n\n* Help students understand the Internet as a resource.  \n* Help students understand the most important aspects of privacy and cybersecurity.  \n* Let students explore cloud-based AI technologies.  \n* Let students explore how the Internet can help them achieve their own objectives.\n\n## Constraints\n\nThis is a **one-unit** course. As such, the amount of time that a student can allocate is limited. Visit the [ARC Grading Policies and Academic Regulations](https://arc.losrios.edu/admissions/enrollment-and-eservices/grading-policies-and-academic-regulations), then scroll to the bottom to understand what a unit means. "};
+const LIMIT = 20 * 1024 * 1024;
+const $ = id => document.getElementById(id);
+let rawHtml = null;
+
+// ---- zip: find the first .html entry and decompress it in the browser ----
+async function htmlFromZip(buf) {
+  const v = new DataView(buf), dec = new TextDecoder();
+  let e = buf.byteLength - 22;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("this does not look like a complete zip file.");
+  let p = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n > 0; n--) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error("the zip file is damaged.");
+    const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), full = v.getUint32(p + 24, true);
+    const nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true);
+    const at = v.getUint32(p + 42, true), name = dec.decode(new Uint8Array(buf, p + 46, nl));
+    if (/\.html?$/i.test(name)) {
+      if (full > LIMIT) throw new Error("the HTML file inside is too large.");
+      const start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+      const data = new Uint8Array(buf, start, size);
+      if (method === 0) return dec.decode(data);
+      if (method !== 8) throw new Error("this kind of zip file is not supported.");
+      if (typeof DecompressionStream === "undefined") throw new Error("this browser is too old to open zip files. Update it, or open the .html file instead.");
+      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    }
+    p += 46 + nl + xl + cl;
+  }
+  throw new Error("there is no HTML file in this zip.");
+}
+
+// ---- simplified view: parsed without running anything, always shown as text ----
+const INLINE = new Set("a abbr b br cite code em i img kbd mark q s small span strong sub sup u".split(" "));
+function simplify(source) {
+  const doc = new DOMParser().parseFromString(source, "text/html");
+  doc.querySelectorAll("style, script").forEach(n => n.remove());
+  doc.querySelectorAll("span").forEach(n => n.replaceWith(...n.childNodes));
+  doc.querySelectorAll("*").forEach(n => ["class", "id", "style"].forEach(a => n.removeAttribute(a)));
+  doc.documentElement.normalize();
+  const lines = [], esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const isInline = n => n.nodeType !== 1 || (INLINE.has(n.localName) && [...n.childNodes].every(isInline));
+  (function walk(n, depth) {
+    const pad = "  ".repeat(depth);
+    if (n.nodeType === 3) { const t = n.data.replace(/\s+/g, " ").trim(); if (t) lines.push(pad + esc(t)); return; }
+    if (n.nodeType !== 1) return;
+    if ([...n.childNodes].every(isInline)) { lines.push(pad + n.outerHTML.replace(/&nbsp;/g, " ").replace(/\s+/g, " ")); return; }
+    const shell = n.cloneNode(false).outerHTML, close = `</${n.localName}>`;
+    lines.push(pad + shell.slice(0, -close.length));
+    n.childNodes.forEach(c => walk(c, depth + 1));
+    lines.push(pad + close);
+  })(doc.documentElement, 0);
+  return lines.join("\n");
+}
+
+function put(id, text) { $(id).firstElementChild.textContent = text; }
+function drawHtml() {
+  $("note").hidden = $("raw").checked;
+  if (rawHtml !== null) put("html", $("raw").checked ? rawHtml : simplify(rawHtml));
+}
+async function openFiles(files) {
+  const done = [], bad = [];
+  for (const f of files) {
+    try {
+      if (f.size > LIMIT) throw new Error("the file is too large.");
+      if (/\.zip$/i.test(f.name)) { rawHtml = await htmlFromZip(await f.arrayBuffer()); done.push("HTML"); }
+      else if (/\.html?$/i.test(f.name)) { rawHtml = await f.text(); done.push("HTML"); }
+      else if (/\.(md|markdown|txt)$/i.test(f.name)) { put("md", await f.text()); done.push("Markdown"); }
+      else throw new Error("choose a .zip, .html or .md file.");
+    } catch (err) {
+      bad.push(`Could not open ${f.name}: ${err instanceof RangeError ? "the file is damaged." : err.message}`);
+    }
+  }
+  drawHtml();
+  $("status").textContent = [done.length ? `Now showing your ${done.join(" and ")}.` : "", ...bad].filter(Boolean).join(" ");
+}
+$("files").addEventListener("change", e => openFiles([...e.target.files]));
+$("raw").addEventListener("change", drawHtml);
+$("sample").addEventListener("click", () => {
+  $("files").value = "";
+  rawHtml = SAMPLE.html; put("md", SAMPLE.md); drawHtml();
+  $("status").textContent = "Now showing the sample document in both formats.";
+});
+</script>
+</body>
+</html>
