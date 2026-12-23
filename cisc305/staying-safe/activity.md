@@ -157,4 +157,4 @@ Pick a real person. You do not have to say who it is. Then tell me:
 
 If you like your idea, try it! Tell me how it went.
 
-Remember to answer the question that I left in your journal last week. An entry is about 150 words, or a recording of about two minutes. See [how it is scored](../working-online/journal-template.md#how-it-is-scored).
+Remember to answer the question that I left in your journal last week. An entry is about 150 words, typed or dictated. If you need another format, ask me. See [how it is scored](../working-online/journal-template.md#how-it-is-scored).

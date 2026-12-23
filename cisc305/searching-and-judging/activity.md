@@ -113,4 +113,4 @@ Then tell me:
 
 If you like your subject, keep it in mind. You will make your own web page at the end of this course.
 
-Remember to answer the question that I left in your journal last week. An entry is about 150 words, or a recording of about two minutes. See [how it is scored](../working-online/journal-template.md#how-it-is-scored).
+Remember to answer the question that I left in your journal last week. An entry is about 150 words, typed or dictated. If you need another format, ask me. See [how it is scored](../working-online/journal-template.md#how-it-is-scored).

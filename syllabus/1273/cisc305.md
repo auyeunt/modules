@@ -104,10 +104,10 @@ I do not use AI detectors to decide whether you wrote something, because they ma
 |---|---|
 | Journal, one entry each week | 30% |
 | Activities, every week | 30% |
-| Two short explanations of your own work, about five minutes each | 20% |
+| Two short explanations of your own work | 20% |
 | Final web page | 20% |
 
-There are no exams. For each explanation, you may choose a video call, a phone call, or a recording that answers questions I send you. If you need another format, ask me.
+There are no exams. For each explanation, you may choose to answer my questions in written comments, talk with me by phone or video call, or come to my office hours. Written comments need no meeting, camera or microphone. If you need another format, ask me.
 
 Each activity shows how it is scored, so you can check your own work before you turn it in. All work is scored on the same scale: 0, 1 or 2 points for each part. Spelling, grammar and style are not scored in the journal.
 

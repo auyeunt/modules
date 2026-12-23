@@ -12,7 +12,7 @@ In your document, use the Heading 1 style for the title and Heading 2 for each w
 Each entry has four parts:
 
 - **Time spent.** Your best guess, in hours: lecture, activities, and reading or thinking. This is a record for you. It is not scored.
-- **This week's prompt.** About 150 words. You may link to a recording of about two minutes instead.
+- **This week's prompt.** About 150 words, typed or dictated. If you need another format, ask me.
 - **Reply to my instructor's question.** From the second entry on.
 - **Activity notes.** Anything an activity asks you to write down.
 
