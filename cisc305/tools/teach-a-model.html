@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Teach a small model</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1b1b1b; --panel:#f3f4f6; --line:#6b7280; --accent:#0b57a4; --on:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181c; --fg:#ececec; --panel:#22262c; --line:#9aa3af; --accent:#8ec2ff; --on:#10131a; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 80rem; padding: 1rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; } h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+p { max-width: 45rem; }
+h2 { margin-top: 2rem; } h3 { font-size: 1.05rem; margin: 1.25rem 0 .25rem; }
+label { display: block; font-weight: 600; margin-top: .75rem; }
+input, textarea, button { font: inherit; max-width: 100%; }
+input, textarea { width: 100%; padding: .5rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: .4rem; }
+input, button { min-height: 2.75rem; }
+textarea { min-height: 10rem; resize: vertical; }
+button { padding: .5rem 1rem; margin: .5rem .5rem 0 0; border: 2px solid var(--accent); border-radius: .4rem; background: var(--accent); color: var(--on); cursor: pointer; }
+button.plain { background: var(--bg); color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[role=status] { min-height: 1.5rem; font-weight: 600; overflow-wrap: anywhere; }
+.groups { display: grid; grid-template-columns: 1fr; gap: 0 1.25rem; }
+@media (min-width: 48rem) { .groups { grid-template-columns: 1fr 1fr; } }
+.groups > div { min-width: 0; }
+table { border-collapse: collapse; width: 100%; max-width: 45rem; margin: .75rem 0; }
+caption { text-align: left; font-weight: 600; padding-bottom: .25rem; }
+th, td { text-align: left; padding: .4rem .5rem; border: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+thead th { background: var(--panel); }
+</style>
+</head>
+<body>
+<main>
+<h1>Teach a small model</h1>
+<p>Teach a computer to tell two kinds of short text apart, using only examples. You never write a rule. Everything stays on this device. Nothing is uploaded, and closing or reloading the page clears it, so copy your results before you leave.</p>
+<button type="button" class="plain" id="sample">Fill in the sample</button>
+
+<h2>1. Give it examples</h2>
+<p>Name two groups, and type at least three examples for each. Put each example on its own line.</p>
+<div class="groups">
+<div><label for="n0">Name of the first group</label><input id="n0" maxlength="40" autocomplete="off">
+<label for="e0">Examples for the first group</label><textarea id="e0"></textarea></div>
+<div><label for="n1">Name of the second group</label><input id="n1" maxlength="40" autocomplete="off">
+<label for="e1">Examples for the second group</label><textarea id="e1"></textarea></div>
+</div>
+
+<h2>2. Let it practice</h2>
+<p>In each round, the model guesses the group of every example, checks how far off it was, and adjusts a number for each word.</p>
+<button type="button" id="once">Practice 1 round</button><button type="button" id="many">Practice 100 rounds</button><button type="button" class="plain" id="over">Forget and start over</button>
+<p id="trained" role="status"></p>
+<div id="wordsbox" hidden>
+<table><caption>The words that count most so far</caption><thead><tr><th scope="col">Word</th><th scope="col">Points to</th><th scope="col">How strongly</th></tr></thead><tbody id="words"></tbody></table>
+</div>
+
+<h2>3. Test it</h2>
+<p>Try something that is not one of your examples. Decide what the answer should be before you ask.</p>
+<form id="ask"><label for="q">A new text to test</label><input id="q" maxlength="300" autocomplete="off"><button>Ask the model</button></form>
+<p id="answer" role="status"></p>
+<p id="why"></p>
+
+<h2>4. Copy your results</h2>
+<label for="out">Your examples and tests</label><textarea id="out" readonly></textarea>
+<button type="button" id="copy">Copy results</button>
+<p id="copied" role="status"></p>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SAMPLE = { n: ["Trick", "Real"], e: [
+  ["Your account is locked. Click here now", "You won a prize! Click to claim it", "Urgent: pay this fee today", "Click here to keep your account open", "Final notice: claim your refund now"],
+  ["Dinner is at six tonight", "Can you pick up milk on the way home?", "The library book is ready for you", "See you at the game on Saturday", "Thanks for your help yesterday"]] };
+
+// ---- the model: one number (weight) for each word. This is a single unit of a neural network. ----
+let weights = new Map(), rounds = 0, used = null, tests = [];
+const seg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "word" }) : null;
+function wordsIn(text) {
+  const t = text.toLowerCase().replace(/\u2019/g, "'");
+  const list = seg ? [...seg.segment(t)].filter(s => s.isWordLike).map(s => s.segment) : (t.match(/[\p{L}\p{M}\p{N}']+/gu) || []);
+  return [...new Set(list)];
+}
+const total = words => words.reduce((sum, w) => sum + (weights.get(w) || 0), 0);
+const sureSecond = words => 1 / (1 + Math.exp(-total(words)));   // 0 = first group, 1 = second group, 0.5 = no idea
+function practice(data, times) {
+  for (let r = 0; r < times; r++) {
+    const change = new Map();
+    for (const d of data) {
+      const miss = d.group - sureSecond(d.words);
+      for (const w of d.words) change.set(w, (change.get(w) || 0) + miss / data.length);
+    }
+    for (const [w, c] of change) weights.set(w, (weights.get(w) || 0) + c);
+  }
+  rounds += times;
+}
+function guess(words) {
+  const p = sureSecond(words), sure = Math.round(100 * Math.max(p, 1 - p));
+  return { group: sure === 50 ? -1 : p > .5 ? 1 : 0, sure: Math.min(sure, 99) };
+}
+
+// ---- the page ----
+const lines = i => $("e" + i).value.split("\n").map(s => s.trim()).filter(Boolean);
+const name = i => $("n" + i).value.trim() || ["First group", "Second group"][i];
+const snapshot = () => JSON.stringify([lines(0), lines(1)]);
+function forget() { weights = new Map(); rounds = 0; used = null; $("wordsbox").hidden = true; }
+function clearAnswer() { $("answer").textContent = ""; $("why").textContent = ""; }
+function train(times) {
+  const ex = [lines(0), lines(1)];
+  if (ex.some(e => e.length < 3)) { $("trained").textContent = "Type at least three examples for each group first."; return; }
+  const now = snapshot(), restarted = used !== null && used !== now;
+  if (restarted) forget();
+  used = now;
+  const data = ex.flatMap((e, group) => e.map(t => ({ group, words: wordsIn(t) })));
+  practice(data, times);
+  const g = data.map(d => ({ ...guess(d.words), right: d.group }));
+  const right = g.filter(x => x.group === x.right).length;
+  const avg = Math.round(g.reduce((s, x) => s + x.sure, 0) / g.length);
+  $("trained").textContent = `${restarted ? "Your examples changed, so it started over. " : ""}After ${rounds} ${rounds === 1 ? "round" : "rounds"}, it gets ${right} of its ${data.length} examples right, and is ${avg}% sure on average. (50% is only guessing.)`;
+  $("words").replaceChildren(...[...weights].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 8).map(([w, v]) => row(w, Math.abs(v) < .005 ? "neither" : name(v > 0 ? 1 : 0), Math.abs(v).toFixed(2))));
+  $("wordsbox").hidden = false;
+  clearAnswer(); report();
+}
+function row(head, ...cells) {
+  const tr = document.createElement("tr"), th = document.createElement("th");
+  th.scope = "row"; th.textContent = head; tr.append(th);
+  for (const c of cells) { const td = document.createElement("td"); td.textContent = c; tr.append(td); }
+  return tr;
+}
+function ask(text) {
+  if (!rounds || used !== snapshot()) { clearAnswer(); $("answer").textContent = rounds ? "Your examples changed. Let the model practice again first." : "Let the model practice first."; return; }
+  const words = wordsIn(text);
+  if (!words.length) { clearAnswer(); $("answer").textContent = "Type something to test."; return; }
+  const known = words.filter(w => weights.has(w)), fresh = words.filter(w => !weights.has(w)), g = guess(words);
+  const verdict = g.group < 0 ? "Cannot tell (50%)" : `${name(g.group)}, ${g.sure}% sure`;
+  $("answer").textContent = `Its guess: ${verdict}.`;
+  const parts = [0, 1].map(i => [name(i), known.filter(w => (i ? 1 : -1) * weights.get(w) >= .005).sort((a, b) => Math.abs(weights.get(b)) - Math.abs(weights.get(a)))]);
+  const why = [...parts.filter(p => p[1].length).map(p => `Words that point to ${p[0]}: ${p[1].join(", ")}.`), fresh.length ? `Words it has never seen, and ignored: ${fresh.join(", ")}.` : ""].filter(Boolean).join(" ");
+  $("why").textContent = why;
+  tests.push(`"${text}": ${verdict}. ${why} (${lines(0).length + lines(1).length} examples, ${rounds} ${rounds === 1 ? "round" : "rounds"})`);
+  report();
+}
+const isSample = () => snapshot() === JSON.stringify(SAMPLE.e);
+function report() {
+  $("sample").textContent = isSample() ? "Clear the sample" : "Fill in the sample";
+  $("out").value = [0, 1].map(i => `${name(i)}:\n${lines(i).map(l => "- " + l).join("\n")}`).join("\n\n") + (tests.length ? `\n\nTests:\n${tests.map((t, i) => `${i + 1}. ${t}`).join("\n")}` : "");
+}
+$("once").addEventListener("click", () => train(1));
+$("many").addEventListener("click", () => train(100));
+$("over").addEventListener("click", () => { forget(); clearAnswer(); $("trained").textContent = "The model forgot everything. Your examples are still here."; });
+$("ask").addEventListener("submit", e => { e.preventDefault(); ask($("q").value.trim()); });
+["n0", "n1", "e0", "e1"].forEach(id => $(id).addEventListener("input", report));
+$("sample").addEventListener("click", () => {
+  if (isSample()) {
+    ["n0", "n1", "e0", "e1"].forEach(id => { $(id).value = ""; });
+    forget(); clearAnswer(); tests = []; $("trained").textContent = "The sample is cleared. Type your own examples."; report(); $("n0").focus(); return;
+  }
+  if (lines(0).length + lines(1).length) { $("trained").textContent = "You already have examples. Clear both lists first if you want the sample."; $("trained").scrollIntoView({ block: "center" }); return; }
+  [0, 1].forEach(i => { $("n" + i).value = SAMPLE.n[i]; $("e" + i).value = SAMPLE.e[i].join("\n"); });
+  forget(); clearAnswer(); $("trained").textContent = "The sample is filled in. Now let the model practice."; report();
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("out").value); $("copied").textContent = "Copied. Paste it into your journal."; }
+  catch { $("out").focus(); $("out").select(); $("copied").textContent = "Your results are selected. Copy them with your device's copy command."; }
+});
+</script>
+</body>
+</html>
