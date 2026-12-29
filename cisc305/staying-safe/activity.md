@@ -3,7 +3,7 @@ layout: cisc305
 title: "Module 3 overview of activities: Protect what is yours"
 ---
 
-Do the [reading](index.md) first. Plan on about 3 hours 25 minutes, plus your journal entry. Everything here can be done on a phone, tablet or computer.
+Do the [reading](index.md) first. It has a break in the middle, where you can stop or start Activity 1. Plan on about 3 hours 25 minutes, plus your journal entry. Everything here can be done on a phone, tablet or computer.
 
 This page describes the activities. You turn in each one in Canvas, where it has the same number. Each activity ends with its scoring, so that you can check your own work first.
 
@@ -16,28 +16,29 @@ This page describes the activities. You turn in each one in Canvas, where it has
 1. Think of the accounts you use. Which one would cause you the most trouble if someone else got in? Choose that one, or another one that you are comfortable working on.
 2. Open its settings and look for a section called something like "Security", "Sign-in" or "Password". Go there by using the app or typing the address yourself.
 3. Find out:
-   - whether the password is unique, long and random
+   - whether the password is unique, long and random. The settings will not show you this, so go by memory or your password manager.
    - whether a second step is turned on
-   - whether the recovery phone number or email address is still yours
-4. Improve one thing, or decide not to. If you turn on a second step, save the backup codes somewhere safe, so that you do not lock yourself out.
-5. Open the settings of your phone, tablet or computer. Check how it unlocks, how soon it locks by itself, and whether an update is waiting. If the device is not yours, just write that.
-6. Make your contact list on paper, as described under "Get ready now" in the [reading](index.md#get-ready-now). Start with the two or three companies that you would need to reach first.
+   - whether the phone number and email address for recovering the account are still yours
+4. Decide whether an app or a notebook suits you better for your passwords. Then think of how you could make this account harder to get into. Would a better password help? A second step? Do one thing now, or decide not to. If you turn on a second step, save the backup codes at home, so that you do not lock yourself out.
+5. Open the settings of your phone, tablet or computer. Check how it unlocks, how soon it locks by itself, and whether an update is waiting. If the device is not yours, skip this step.
+6. Make your contact list, as described in the reading under [Get ready now](index.md#get-ready-now). Start with the two or three companies that you would need to reach first.
 
 In your journal, under "Activity notes", write:
 
 - what kind of account you chose, and what trouble it could cause you
-- what you changed, or decided not to change, and why
-- what you found out about your device: its lock and its updates. Do not write the code or draw the pattern.
+- one way to make this account harder to get into, whether you did it now, and why. You do not have to say what was weak before.
+- whether an app or a notebook suits you better for your passwords, and why. Do not say where you keep it.
+- one thing you plan to do to make your device safer, or have just done, and why. Do not write the code or draw the pattern. If the device is not yours, saying so is enough.
 - that you made your contact list, and what kinds of companies are on it, such as "a bank and a phone company". Keep the list itself at home. Do not copy it or photograph it for your journal.
 
-"I decided not to change it" can earn full points if you give a reason.
+"I decided not to do it now" can earn full points if you give a reason.
 
 ### How activity 1 is scored
 
 | Points | Your work |
 |---|---|
-| 2 | Your notes cover all four items, including your contact list, with a reason for what you changed or did not change |
-| 1 | You wrote notes, but an item or the reason is missing |
+| 2 | Your notes cover all five items, including your contact list, with a reason for the account, for the app or notebook, and for the device if it is yours |
+| 1 | You wrote notes, but an item or a reason is missing |
 | 0 | There are no notes for this activity |
 
 ## Activity 2: Trick or not? (about 45 minutes) {#trick-or-not}
@@ -71,7 +72,7 @@ You were not expecting a file.
 
 For each message, write in your journal, under "Activity notes":
 
-- your decision: **trick**, **check first**, or **probably fine**
+- your decision: **trick** (the clues say that it is false), **check first** (it could be real, but acting on it could hurt you), or **probably fine** (it asks for nothing risky)
 - the clue that mattered most
 - what you would do next
 
@@ -79,11 +80,11 @@ For each message, write in your journal, under "Activity notes":
 
 | Points | Your work |
 |---|---|
-| 2 | All four messages have a decision, a clue and a next step, and at least three decisions fit the clues |
-| 1 | You wrote notes, but something is missing, or fewer than three decisions fit the clues |
+| 2 | All four messages have a decision, a clue and a next step. For at least three of them, the decision fits the clues and the next step is safe |
+| 1 | You wrote notes, but something is missing, or fewer than three messages have both a decision that fits and a safe next step |
 | 0 | There are no notes for this activity |
 
-To check yourself, ask the three questions under "Messages that try to trick you" in the [reading](index.md#messages-that-try-to-trick-you).
+To check yourself, ask the three questions in the reading under [Messages that try to trick you](index.md#messages-that-try-to-trick-you).
 
 ## Activity 3: Look at your own footprint (about 45 minutes) {#look-at-your-own-footprint}
 
@@ -94,7 +95,7 @@ Choose **one** of these. Pick the one that you are comfortable with.
 - **What strangers can find.** Open a private or incognito window, so that you are not signed in. Search for your name in quotation marks, then your name with your city, or a username that you use. Look at the first two pages of results.
 - **What a service has saved.** Open the settings of a service that you use a lot, such as a search, video, map or social media service. Look for "Privacy", "Activity" or "History". See what it has saved, and how far back it goes.
 
-Then find one setting that changes what is saved, or who can see it. Decide whether to change it.
+Then, in any service that you use, find one setting that changes what is saved, or who can see it. Decide whether to change it.
 
 In your journal, under "Activity notes", write:
 

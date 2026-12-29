@@ -44,6 +44,10 @@ Upon completion of this course, the student will be able to:
 
 You do not need to install anything on a computer. On a phone or tablet, you may need free apps such as Google Docs.
 
+### Reading in short sittings
+
+You do not have to finish a reading at once. Every page starts with a list called "On this page", with a link to each section. Open the link to the section where you stopped, then bookmark the page in your browser. The bookmark brings you back to that section. A long reading also suggests a good place for a break.
+
 ## How we stay in touch
 
 - I post an announcement in Canvas every week.
