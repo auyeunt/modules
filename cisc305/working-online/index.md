@@ -14,11 +14,17 @@ title: "Module 1: Your journal and working online"
 
 ## A document that lives online
 
-A **cloud document** is kept online by a service, such as Google Docs, instead of on one device. You can start it on a phone and finish it on a library computer, because both open the same copy. It can hold photographs as well as text.
+You start a letter on your phone and want to finish it on a library computer. How would you get it there? Think of a way before you continue.
 
-This also means that you can let someone else open that copy. You do not have to send it to them.
+You could send it to yourself, but then there are two letters, and you have to remember which one is newer. A **cloud document** avoids that. It is kept online by a service, such as Google Docs, instead of on one device. The phone and the computer both open the same copy.
+
+Google Drive is the **cloud storage** where your documents, photos and other files are kept, in folders. Spreadsheets and slides work the same way as documents.
+
+Because a cloud document is one copy kept online, you can also let someone else open it.
 
 ## Who can open it, and what can they do?
+
+You want a friend's advice on a letter, but you want to make the changes yourself. What should your friend be able to do with it? Decide before you continue.
 
 When you share a cloud document, you make two choices. First, **who**: only people you name, or anyone who has the link. Second, **what they can do**. In Google Docs, the choices are:
 
@@ -28,11 +34,11 @@ When you share a cloud document, you make two choices. First, **who**: only peop
 | Commenter | Yes | Yes | No |
 | Editor | Yes | Yes | Yes |
 
-Give people what they need, and no more. If you want advice on a letter, commenter is enough. If you are writing it together, choose editor.
+So your friend should be a commenter. Give people what they need, and no more. If you are writing the letter together, choose editor. Editors can also share it with more people, unless you turn that off.
 
 Be careful with "anyone with the link." A link can be forwarded, and you will not know who has it.
 
-> **Check yourself.** You want three friends to add dishes to a potluck list. Which permission do they need? What could go wrong if anyone with the link had it too?
+> **Check yourself.** You want two coworkers to update a price list, and customers only to read it. Which permission does each need? What could go wrong if anyone with the link could change it?
 
 ## Your learning journal
 
@@ -44,7 +50,9 @@ That only works if the words are yours. Spelling, grammar and style are not scor
 
 ## Email that gets an answer
 
-Much of college and work still happens by email. A busy reader should be able to tell in a few seconds who you are and what you need.
+You have 40 new emails and only a few minutes. One has the subject "Question". Would you open it first? Decide before you continue.
+
+Probably not, because "Question" does not say what it is about. A busy reader should be able to tell in a few seconds who you are and what you need:
 
 > **Subject:** Food bank: can I move my Saturday shift?
 >
@@ -55,17 +63,19 @@ Much of college and work still happens by email. A busy reader should be able to
 > Thank you,
 > Jordan Lee
 
-The subject says what the message is about. The message gives the facts, then asks one clear question.
+The subject says what the message is about. The message gives the facts, then asks one clear question. For college matters, write from your college address, which also shows who you are.
 
 An email has three places for addresses:
 
 - **To:** people who should act or reply
 - **Cc:** people who should know, but do not need to act
-- **Bcc:** people who receive a copy without the others seeing it. Use it when you write to a group whose members have not agreed to share their addresses.
-
-> **Check yourself.** What is wrong with the subject line "Question"?
+- **Bcc:** people who receive a copy without the others seeing it. They can still see the addresses in To and Cc. Use Bcc when you write to a group whose members have not agreed to share their addresses.
 
 ## Choosing a way to communicate
+
+You email a work schedule to a coworker as an attachment. An hour later, you change your copy. Does your coworker see the change? Decide before you continue.
+
+No. An attachment is a separate copy, so later changes to yours do not reach it. A shared link always opens the current version.
 
 | You need to | Often a good choice |
 |---|---|
@@ -75,11 +85,9 @@ An email has three places for addresses:
 | Work on one document together | Share a link to it |
 | Give someone a final copy that will not change | Attach a file |
 
-The last two rows are easy to mix up. An attachment is a separate copy, so later changes to yours do not reach it. A shared link always opens the current version.
-
 ### In this course
 
-**Canvas** is the home of this course. Start there each week to find links to readings and activities, due dates and announcements.
+**Canvas** is the home of this course. Start there each week to find the recorded lecture, links to readings and activities, due dates and announcements.
 
 | You need to | Use |
 |---|---|

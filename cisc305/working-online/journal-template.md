@@ -3,9 +3,7 @@ layout: cisc305
 title: "Journal template"
 ---
 
-Copy everything from "My journal" down into your own document. Add each new entry at the top, below the title, so that the newest comes first.
-
-In your document, use the Heading 1 style for the title and Heading 2 for each week.
+Put the lines under "[My journal](#my-journal)" into your own document. You can copy them or type them. Add each new entry at the top, below the title, so that the newest comes first.
 
 ## What to write
 
